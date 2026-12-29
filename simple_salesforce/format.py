@@ -31,7 +31,7 @@ class SoqlFormatter(Formatter):
         if format_spec == 'literal':
             # literal: allows circumventing everything while still using
             # the same format string
-            return value
+            return str(value)
         if format_spec == 'like':
             # like: allows escaping substring used in LIKE expression
             # does not quote

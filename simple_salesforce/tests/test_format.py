@@ -91,6 +91,14 @@ class TestFormatSoql(unittest.TestCase):
         quoted = format_soql(query, amt='USD100')
         self.assertEqual(quoted, expected)
 
+    def test_numeric_literal(self):
+        """A numeric literal can be combined with a quoted argument."""
+        query = "SELECT Id FROM Contact WHERE Name = {} LIMIT {limit:literal}"
+        self.assertEqual(
+            format_soql(query, "Ada", limit=10),
+            "SELECT Id FROM Contact WHERE Name = 'Ada' LIMIT 10"
+        )
+
     def test_like(self):
         """ :like format spec """
         query = "select foo from bar where name like '%{:like}%'"
